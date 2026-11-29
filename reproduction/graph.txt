@@ -1,0 +1,8 @@
+PASS 24 vertices / 46 edges / girth five
+PASS 20 core 3-colorings; all force the 0/4/10/14 port pattern
+PASS 46 explicit 3-colorings after deleting any one edge
+PASS four-colorability, non-three-colorability, vertex/edge criticality
+PASS all 46 reduced 45x45 rigidity determinants nonzero mod 1000000007
+CHECKSUM product of ordered determinants = 611393832 (mod 1000000007)
+CONCLUSION C24 is a (2,3)-rigidity circuit, and K18 is Laman
+Exported C24_certificates.json

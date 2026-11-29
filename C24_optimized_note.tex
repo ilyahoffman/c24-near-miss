@@ -1,0 +1,219 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amssymb,amsmath,graphicx,booktabs,array,tikz,caption}
+\usepackage[margin=.78in,top=.68in,bottom=.77in]{geometry}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!55!black]{hyperref}
+\definecolor{Ink}{HTML}{14253B}
+\definecolor{AccentBlue}{HTML}{2F5F93}
+\definecolor{AccentRed}{HTML}{C0392B}
+\definecolor{EdgeGray}{HTML}{B4BEC9}
+\definecolor{RuleLine}{HTML}{C9D2DC}
+\definecolor{Gold}{HTML}{C98A12}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\setlength{\textfloatsep}{9pt plus 3pt minus 3pt}
+\setlength{\intextsep}{7pt plus 3pt minus 2pt}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{4pt}
+\begin{document}
+\title[Forty-five unit edges and one near miss]{Forty-Five Unit Edges and One Near Miss:\\ A Certified $24$-Point Framework and Its Degenerate Shadow}
+\author{Ilya Hoffman}
+\date{9 November 2026}
+\subjclass[2020]{05C15, 52C25, 52C10}
+\keywords{unit-distance graphs, chromatic number, girth, rigidity circuit, near miss, interval certification}
+\begin{abstract}
+We exhibit $24$ distinct planar points realising exactly $45$ of $46$ unit edges of a $4$-critical girth-five graph; the closing length lies in $(1.00015240,1.00015242)$. The $18$-vertex unit core is rationally certified and the six further points come from exact circle intersections. All $48$ real completions of this fixed core are rigorously classified: none closes. Two degenerate exact closures explain the smallest residuals through near-coincident vertices. No global optimality or existence/nonexistence of a fully unit-distance realisation is claimed.
+\end{abstract}
+\maketitle
+
+\section{The geometric near miss}
+A \emph{unit-distance realisation} is an injective map $p:V(G)\to\R^2$ with $\abs{p_u-p_v}=1$ on every edge. Our graph $G$ (named \texttt{C24} in the data, distinct from the usual cycle $C_{24}$) has an almost-closed placement, though its combinatorics requires four colours and forbids short cycles.
+
+\begin{theorem}[Certified near miss]\label{thm:main}
+The graph $G$ of Section~\ref{sec:graph} is $4$-critical, has girth five, and is a circuit of the generic planar rigidity matroid (in the sense of Laman~\cite{La70}). There are $24$ pairwise distinct points $p_v\in\R^2$ satisfying
+\begin{equation}\label{eq:headline}
+\abs{p_u-p_v}=1\quad(uv\in E(G)\setminus\{17\,19\}),\qquad
+1.00015240<\abs{p_{17}-p_{19}}<1.00015242 .
+\end{equation}
+The minimum distance between distinct points is greater than $0.0055$; no non-edge has length exactly one.
+\end{theorem}
+
+\par\medskip\noindent
+\begin{minipage}{\linewidth}
+\centering\includegraphics[width=.75\linewidth]{fig_configuration.pdf}\par\smallskip
+\refstepcounter{figure}\label{fig:geometry}
+{\footnotesize\textbf{Figure \thefigure.} The certified placement: core (grey), attachment (blue), non-unit closing edge (red). Inset (b) shows the near-collision at equilateral apex $T$; (c) magnifies the $1.52\cdot10^{-4}$ gap. Plotted from numerical approximations; inequalities are certified separately.}
+\end{minipage}
+\par\medskip
+
+\clearpage
+\section{The combinatorial skeleton}\label{sec:graph}
+The three near-collisions $16/21$, $17/4$ and $19/0$ are not accidental plot artifacts. The attachment closes exactly if those pairs coincide, but that motion breaks core constraints; Section~\ref{sec:collapse} makes this precise.
+
+Write $V(G)=\{0,1,\ldots,21,24,25\}$. The induced core $H$ on $\{0,\ldots,15,24,25\}$ has $18$ vertices and $33$ edges. Six vertices $16,\ldots,21$ add $13$ edges, with the last edge $17$--$19$ closing the attachment. Its twelve other incidences are
+\begin{equation}\label{eq:gadget}
+\begin{gathered}
+16:(0,10,17),\quad18:(4,14,17),\quad20:(0,14,19),\\
+21:(4,10,19),\qquad17:(16,18),\quad19:(20,21).
+\end{gathered}
+\end{equation}
+The full edge set is recorded in Table~\ref{tab:edges}, independently of the illustrations.
+\begin{table}[!htbp]\centering\scriptsize
+\begin{tabular}{@{}rl@{\qquad}rl@{\qquad}rl@{}}
+\toprule
+$v$ & neighbours $w>v$ & $v$ & neighbours $w>v$ & $v$ & neighbours $w>v$\\\midrule
+0 & 4, 8, 13, 15, 16, 20 & 5 & 10, 12, 13 & 13 & 25\\
+1 & 5, 8, 9, 14 & 6 & 11, 13, 14 & 14 & 18, 20\\
+2 & 6, 9, 10, 15, 24 & 7 & 12, 14, 15 & 16 & 17\\
+3 & 7, 8, 10, 11, 25 & 10 & 16, 21 & 17 & 18, 19\\
+4 & 9, 11, 12, 18, 21 & 12 & 24 & 19 & 20, 21\\
+ & & & & 24 & 25\\\bottomrule
+\end{tabular}
+\caption{All $46$ edges, each listed under its smaller-labelled endpoint. Unlisted vertices have no larger-labelled neighbour.}\label{tab:edges}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\begin{minipage}[c]{.51\linewidth}\centering
+\resizebox{.90\linewidth}{!}{\input{C24_abstract_graph_tikz.tex}}
+\end{minipage}\hfill
+\begin{minipage}[c]{.45\linewidth}\small
+\textbf{Why a fourth colour is forced.}\par\smallskip
+In every three-colouring of the core, the ports $0,4,10,14$ have colours $A,B,C,C$. Hence $16,20$ receive $B$ and $18,21$ receive $A$. Both $17$ and $19$ must then receive $C$---but they are adjacent. Recolouring $17$ with a fourth colour resolves the conflict.
+\end{minipage}
+\caption{A symmetric abstract drawing of $G$ (\emph{not} a planar distance embedding), and the forcing argument for $\chi(G)=4$. Dark: core; blue: attachment; red: closing edge.}\label{fig:abstract}
+\end{figure}
+
+\begin{proposition}[Colouring and minimal rigidity]\label{prop:graph}
+$G$ has $24$ vertices, $46=2\cdot24-2$ edges and girth five. The core $H$ has exactly $20$ three-colourings up to global colour permutation, all with the port pattern just described. For each edge $e$, $G-e$ is three-colourable and generically minimally rigid in the plane. Consequently $G$ is simultaneously $4$-critical and a $(2,3)$-rigidity circuit, while $H$ is a Laman graph.
+\end{proposition}
+\begin{proof}
+The attached verifier enumerates core colourings and supplies an explicit three-colouring after deletion of each of the $46$ edges. The forcing argument in Figure~\ref{fig:abstract} proves that three colours do not suffice; recolouring $17$ shows that four do. Vertex-criticality follows from edge-criticality since every vertex has an incident edge. Absence of triangles and $4$-cycles, together with the $5$-cycle $0,16,17,19,20,0$, proves the girth. For every $e$, an explicitly constructed reduced $45\times45$ rigidity matrix of $G-e$ has non-zero determinant modulo $10^9+7$. Hence it has full rank over $\mathbb Q$, and $G-e$ is generically minimally rigid. Every proper subset of vertices also passes the Laman sparsity inequalities under a separate exhaustive check. The $18$-vertex subgraph $H$ is an independent tight subgraph with $33=2\cdot18-3$ edges.\qedhere
+\end{proof}
+
+\section{Certifying the $45$ exact unit edges}\label{sec:cert}
+Fix $p_0=(0,0)$ and $p_4=(1,0)$, and let $F(x)=0$ be the $32$ squared-unit-distance equations for the remaining core edges in the $32$ coordinates $x$ of the other $16$ core vertices.
+
+\begin{theorem}[Exact core certificate]\label{thm:core}
+The rational data $(c,B)$ in the supplementary core certificate, with $r=10^{-10}$, satisfy
+\begin{equation}\label{eq:banach}
+\norm{I-BF'(c)}_\infty<3.05\cdot10^{-11},\quad
+\norm{BF(c)}_\infty<4.96\cdot10^{-13},\quad\norm{B}_\infty<12.
+\end{equation}
+There is exactly one zero of $F$ in the cube $\norm{x-c}_\infty\le r$, and its $18$ core points are distinct.
+\end{theorem}
+\begin{proof}
+For $\Phi(x)=x-BF(x)$, quadraticity gives $\norm{F'(x)-F'(c)}_\infty\le16r$ on the cube. Consequently
+$\sup\norm{\Phi'(x)}_\infty\le\norm{I-BF'(c)}_\infty+16r\norm B_\infty<1.93\cdot10^{-8}$,
+and $\norm{\Phi(c)-c}_\infty+1.93\cdot10^{-8}r<r$. Banach's theorem yields a unique fixed point. Since $\norm{I-BF'(c)}_\infty<1$, $B$ is invertible, so fixed points are zeros of $F$. Rational arithmetic verifies the inequalities and a positive lower bound on all core point separations.\qedhere
+\end{proof}
+
+For two circle centres $U,W$ with $q=\abs{W-U}^2\in(0,4)$, their unit-circle intersections are exactly
+\begin{equation}\label{eq:circles}
+X_\pm(U,W)=\frac{U+W}{2}\pm\frac{\sqrt{4-q}}{2\sqrt q}\,J(W-U),\qquad J(x,y)=(-y,x).
+\end{equation}
+Starting from the certified core, place the six vertices in order using
+\begin{equation}\label{eq:branch}
+\begin{split}
+p_{16}&=X_+(p_0,p_{10}),\quad p_{18}=X_-(p_4,p_{14}),\quad
+p_{20}=X_+(p_0,p_{14}),\quad p_{21}=X_-(p_4,p_{10}),\\
+p_{17}&=X_+(p_{16},p_{18}),\qquad
+p_{19}=X_+(p_{20},p_{21}).
+\end{split}
+\end{equation}
+These six constructions add exactly twelve unit edges to the $33$ of the core. Outward-rounded integer interval arithmetic verifies all $0<q<4$, all $276$ point separations, the final interval in \eqref{eq:headline}, and the fact that none of the $230$ non-edges has length exactly one. This proves the geometric part of Theorem~\ref{thm:main}. (Proof scripts and intermediate rational values are supplied.)
+
+\section{Every completion of this fixed core}\label{sec:branches}
+Each of the six circle intersections has at most two choices. The resulting $2^6=64$ sign patterns cover \emph{all} weak as well as injective completions of this specific core, provided the pairs of circle centres are distinct; the interval certificate establishes this at every feasible step.
+\begin{theorem}[Finite closure classification]\label{thm:branches}
+Exactly four of the $16$ outer sign choices cannot be continued to $17,19$. The remaining twelve give $48$ injective configurations. Each has strictly positive closing residual
+$\varepsilon=\bigl|\abs{p_{17}-p_{19}}-1\bigr|$.
+Among them \eqref{eq:branch} is the unique minimiser, with $1.5240\cdot10^{-4}<\varepsilon<1.5242\cdot10^{-4}$; the second-smallest satisfies $6.0994\cdot10^{-4}<\varepsilon<6.0995\cdot10^{-4}$.
+In particular, \emph{no} exact unit-distance embedding of the full $46$-edge graph extends this certified core, even if coincident vertices are permitted.
+\end{theorem}
+\begin{proof}
+The interval verifier enumerates all outer and inner sign choices using \eqref{eq:circles}, rejects each impossible outer branch by a strict distance inequality, and encloses every final squared distance. All closure intervals exclude $1$, and the smallest interval lies strictly below each other. The non-injective case has no additional solutions because the two circle centres at each feasible step are provably distinct.\qedhere
+\end{proof}
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=.78\linewidth]{fig_branches.pdf}
+\caption{Closing residuals of the $48$ exact attachment completions of \emph{one fixed} core, in increasing order (logarithmic scale). Categories show proximity to the two degenerate mechanisms below. All stated threshold separations are interval-certified; plotting uses numerical approximations.}\label{fig:branches}
+\end{figure}
+
+\section{Why the gap is so small}\label{sec:collapse}
+Put $T_\pm=(\frac12,\pm\frac{\sqrt3}{2})$, the two apexes of unit equilateral triangles on $p_0p_4$. The following elementary geometric fact explains the near-collisions.
+\begin{lemma}[Degenerate exact closure]\label{lem:deg}
+For either $T\in\{T_+,T_-\}$, suppose $\abs{p_{10}-T}=1$ and the intersections defining $p_{18},p_{20}$ exist. Then all $13$ attachment edges, including $17$--$19$, have length $1$ under the assignments
+\begin{equation}\label{eq:collapseA}
+p_{16}=p_{21}=T,\qquad p_{17}=p_4,\qquad p_{19}=p_0.
+\end{equation}
+Similarly, if $\abs{p_{14}-T}=1$ and the intersections defining $p_{16},p_{21}$ exist, there is a weak solution with $p_{18}=p_{20}=T$, $p_{17}=p_0$, $p_{19}=p_4$. Both solutions are non-injective.
+\end{lemma}
+\begin{proof}
+The apex $T$ is at distance one from $p_0,p_4$ and the selected port, so it satisfies both outer pairs of unit-circle conditions. In the first construction $p_4$ is one unit from $p_{16}=T$ and from $p_{18}$, hence it may serve as $p_{17}$; likewise $p_0$ serves as $p_{19}$. Their distance is $\abs{p_4-p_0}=1$. The second construction follows by exchanging the ports and endpoints.\qedhere
+\end{proof}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[scale=.88,every node/.style={font=\small}]
+\coordinate (A) at (0,0);\coordinate (B) at (3.4,0);\coordinate (T) at (1.7,2.944);\coordinate (P) at (1.45,-.53);
+\draw[very thick,Ink] (A)--(B)--(T)--cycle;
+\draw[densely dashed,AccentBlue,thick] (T)--(P);
+\fill[Ink] (A) circle (2.2pt) (B) circle (2.2pt) (T) circle (2.2pt);
+\fill[AccentRed] (P) circle (2.3pt);
+\node[left] at (A) {$p_0=p_{19}$};\node[right] at (B) {$p_4=p_{17}$};
+\node[above] at (T) {$T=p_{16}=p_{21}$};
+\node[below] at (P) {$p_{10}^{\ast}$};
+\node[fill=white,inner sep=2pt,right] at (1.75,1.4) {$\abs{p_{10}^{\ast}-T}=1$};
+\end{tikzpicture}
+\caption{The \emph{weak} exact closure of Lemma~\ref{lem:deg}: three pairs of different graph vertices collapse. The remaining core vertices are omitted; this drawing does \emph{not} preserve their unit-distance constraints.}\label{fig:collapse}
+\end{figure}
+
+For the certified core, rigorous interval estimates give
+\begin{equation}\label{eq:delta}
+-0.0023128<\delta_{10}:=\abs{p_{10}-T_+}-1<-0.0023127,\quad
+-0.021191<\delta_{14}:=\abs{p_{14}-T_-}-1<-0.021189.
+\end{equation}
+The chosen completion nearly realises \eqref{eq:collapseA}: $\abs{p_{16}-p_{21}}\in(0.008377,0.008378)$, $\abs{p_{17}-p_4}\in(0.005503,0.005504)$, and $\abs{p_{19}-p_0}\in(0.008266,0.008267)$. The runner-up similarly nearly realises the $p_{14}$ collapse. These numbers are certified, not read from the picture.
+
+\begin{proposition}[Two families among $48$ branches]\label{prop:mechanisms}
+Call a completion \emph{A-close} if $\abs{p_{16}-p_{21}}<0.01$, and \emph{B-close} if $\abs{p_{18}-p_{20}}<0.05$. Call it \emph{fully A-close} if additionally $\abs{p_{17}-p_4},\abs{p_{19}-p_0}<0.1$, and \emph{fully B-close} if additionally $\abs{p_{17}-p_0},\abs{p_{19}-p_4}<0.1$. Exactly eight of the $48$ completions have residual $\varepsilon<0.07$, and they are exactly the four fully A-close and four fully B-close completions. All twenty completions that are neither A-close nor B-close have $\varepsilon>0.2$.
+\end{proposition}
+\begin{proof}
+For each sign pattern, interval enclosures certify either side of every stated threshold and exclude equality with all thresholds. The explicit code and all $48$ certified residual intervals form part of the supplement.\qedhere
+\end{proof}
+
+There is a more precise explanation for the disparity between the near-collision gaps (around $10^{-2}$) and the last-edge error (around $10^{-4}$). With $a=p_{17}-p_4$ and $b=p_{19}-p_0$ one has the \emph{exact identity}
+\begin{equation}\label{eq:identity}
+\abs{p_{17}-p_{19}}^2=1+2(a-b)_x+\abs{a-b}^2.
+\end{equation}
+Certified intervals give $(a-b)_x\in(1.452,1.454)\cdot10^{-4}$ and $\abs{a-b}^2\in(1.423,1.424)\cdot10^{-5}$. Thus the longitudinal displacements almost cancel, producing a much smaller error than their individual magnitudes. This is a description of the cancellation, not a universal explanation of why the core root lies near the collapse locus.
+
+To illustrate the limiting geometry, move only $p_{10}$ on the ray from $T_+$ through its certified position until $\abs{p_{10}-T_+}=1$, holding the other ports fixed and repeating the same circle-intersection signs. In the numerical model the residual drops from $1.524\cdot10^{-4}$ at $t=1$ to $1.65\cdot10^{-5}$ at $t=0.1$, and vanishes at $t=0$; the full table is in the technical supplement. \emph{These intermediate configurations do not satisfy all core constraints}: for example, at the collapsed endpoint the former core edge $2$--$10$ has length approximately $0.9978217$ rather than $1$. Hence this motion is a \emph{model deformation}, not a path of unit-core embeddings.
+
+
+
+The data suggest the one-sided first-order relation $\varepsilon\approx0.0719\abs{\delta}$ as $\delta\uparrow0$ along this ray, with $\delta=t\delta_{10}<0$. Since $\varepsilon=\bigl|d-1\bigr|$, the two-sided derivative at zero need not exist; no global derivative claim is made.
+
+\section{Scope, reproducibility, and context}\label{sec:scope}
+Our conclusions concern \emph{one} certified core and its $48$ completions. The actual unit-distance graph of the displayed points has just $45$ unit edges and is three-colourable; the abstract $4$-critical graph also includes the non-unit edge $17$--$19$. Nothing here establishes or excludes a fully unit-distance realisation of $G$, an optimal error over other cores, or a numerical record. The weak closures in Lemma~\ref{lem:deg} are not injective embeddings of $G$.
+
+All rational core data, the complete edge list, $48$ residual intervals, colour witnesses, modular rigidity determinants and exact interval verifiers are in the accompanying technical supplement. The certified proofs use only Python's standard library; plotting and the numerical model require scientific Python libraries. Historical context is provided by Wormald, Hochberg--O'Donnell and O'Donnell's unit-distance constructions~\cite{Wo79,HO96,OD00a,OD00b,So24}; these citations do not establish priority for our numerical residual.
+
+\begin{thebibliography}{99}\footnotesize
+\setlength{\itemsep}{0pt}
+\bibitem{Wo79} N. C. Wormald, \emph{A 4-chromatic graph with a special plane drawing}, J. Austral. Math. Soc. Ser. A \textbf{28} (1979), 1--8.
+\bibitem{HO96} R. Hochberg and P. O'Donnell, \emph{Some 4-chromatic unit-distance graphs without small cycles}, Geombinatorics \textbf{5} (1996), 137--141.
+\bibitem{OD00a} P. O'Donnell, \emph{Arbitrary girth, 4-chromatic unit distance graphs in the plane. I. Graph description}, Geombinatorics \textbf{9} (2000), 145--152.
+\bibitem{OD00b} P. O'Donnell, \emph{Arbitrary girth, 4-chromatic unit distance graphs in the plane. II. Graph embedding}, Geombinatorics \textbf{9} (2000), 180--193.
+\bibitem{La70} G. Laman, \emph{On graphs and rigidity of plane skeletal structures}, J. Engrg. Math. \textbf{4} (1970), 331--340.
+\bibitem{So24} A. Soifer, \emph{The New Mathematical Coloring Book}, 2nd ed., Springer, 2024.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,35 @@
+CERTIFIED: Banach constants: q < 3.05e-11, eta < 4.96e-13, ||B|| < 12, L < 1.93e-8
+CERTIFIED: -0.0023128 < delta10 = |p10-T|-1 < -0.0023127
+CERTIFIED: -0.021191 < delta14 = |p14-Tprime|-1 < -0.021189
+CERTIFIED: the other two port/apex distances are far from 1 (|.-1| > 0.25)
+CERTIFIED: best: 1.00030483 < |p17-p19|^2 < 1.00030486
+CERTIFIED: second: 6.0994e-4 < closing error < 6.0995e-4
+CERTIFIED: best: 0.008377 < |p16-p21| < 0.008378
+CERTIFIED: best: 0.005503 < |p17-p4| < 0.005504
+CERTIFIED: best: 0.008266 < |p19-p0| < 0.008267
+CERTIFIED: second: 0.04518 < |p18-p20| < 0.04519
+CERTIFIED: second: 0.05170 < |p17-p0| < 0.05172
+CERTIFIED: second: 0.04406 < |p19-p4| < 0.04407
+CERTIFIED: second: every pair involving a new vertex is > 0.044 apart
+CERTIFIED: second: all 24 points pairwise > 0.0281 apart
+CERTIFIED: core: 0.02819 < |p10-p25| < 0.02820 (closest core pair)
+CERTIFIED: core: all 18 core points pairwise > 0.02819 apart
+CERTIFIED: core: 10,25 is the closest pair; every other core pair is > 0.07 apart
+CERTIFIED: best: -0.004627 < (p17-p4)_x < -0.004626
+CERTIFIED: best: -0.004772 < (p19-p0)_x < -0.004771
+CERTIFIED: best: 1.452e-4 < (a-b)_x < 1.454e-4
+CERTIFIED: best: 1.423e-5 < |a-b|^2 < 1.424e-5
+CERTIFIED: best: |p17-p19|^2 and 1 + 2(a-b)_x + |a-b|^2 enclosures overlap (identity check)
+CERTIFIED: best: 0.99968 < |p8-p19| < 0.99970 (non-edge; p8 is unit from p0 and p19 is near p0)
+CERTIFIED: best: all 230 non-edges have | |p_u-p_v| - 1 | > 0.0003; the only one below 0.0019 is 8-19
+CERTIFIED: the 48 completions split as 28 inheriting A or B and 20 inheriting neither
+CERTIFIED: exactly eight completions have closing error < 0.07, and all inherit A or B
+CERTIFIED: every completion inheriting neither A nor B has closing error > 0.2
+CERTIFIED: a completion inherits a full degeneration (A: 16~21, 17~4, 19~0 or B: 18~20, 17~0, 19~4, 17/19 pairs within 0.1, 16-21 within 0.01, 18-20 within 0.05) iff its closing error is < 0.07; there are 8 such (4 of kind A, 4 of kind B, none of both)
+CERTIFIED: 20 of the 28 completions of type A or B have closing error > 0.07
+CERTIFIED: the best completion inherits A only; the second best inherits B only
+  counts: A only 12, B only 12, both 4, neither 20
+  best clean completion: signs (1, 1, 1, 1, -1, -1), error in [0.204935, 0.204935]
+  delta10 enclosure: [-0.002312741981, -0.002312741761]
+  delta14 enclosure: [-0.021190141355, -0.021190141076]
+NOT PROVED: anything about other core roots, other graphs, or global optimality

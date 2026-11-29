@@ -1,0 +1,14 @@
+CERTIFIED: exact unit-distance K18 core root in rational radius r=1e-10
+Banach q < 3.05e-11: True
+Banach e < 4.96e-13: True
+L=q+16r||B||inf < 1.93e-8: True
+CERTIFIED: 45 designated edges of exact length one, by circle construction
+CERTIFIED: 24 pairwise distinct points; min distance > 0.0055
+CERTIFIED: closing length in (1.00015240, 1.00015242)
+CERTIFIED: 4 impossible outer sign choices, 48 exact injective continuations
+CERTIFIED: unique smallest closure error among those 48 continuations
+  champion signs: (1, -1, 1, -1, 1, 1)
+  champion residual interval: [0.000152404049, 0.000152413768]
+  runner-up signs: (1, -1, -1, 1, -1, 1)
+  runner-up residual interval: [0.000609940102, 0.000609948293]
+NOT PROVED: global optimality across all K18 realizations or graph choices
